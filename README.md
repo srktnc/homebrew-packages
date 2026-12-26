@@ -1,0 +1,64 @@
+# srktnc packages
+
+Version 0.1.0 · [Package catalog](https://srktnc.github.io/homebrew-packages/) · [NuGet gallery](https://srktnc.github.io/homebrew-packages/nuget/)
+
+Install only the tools you need. These feeds are hosted by the author on GitHub Pages. Each formula points to the original release or a pinned Git revision.
+
+## Homebrew
+
+```sh
+brew tap srktnc/packages
+brew install srktnc/packages/navgrid
+```
+
+| Formula | Project | Purpose |
+| --- | --- | --- |
+| frametime | [frametime.h](https://github.com/srktnc/frametime.h) | Frame timings |
+| navgrid | [navgrid.h](https://github.com/srktnc/navgrid.h) | Four-way pathfinding |
+| scopeprofiler | [ScopeProfiler](https://github.com/srktnc/scopeprofiler) | C++17 timeline traces |
+| texbudget | [TexBudget](https://github.com/srktnc/texbudget) | Packed texture sizes |
+| assetguard | [AssetGuard](https://github.com/srktnc/assetguard) | Tracked asset checks |
+| gitpulse | [GitPulse](https://github.com/srktnc/gitpulse) | Offline Git reports |
+| assemblylens | [AssemblyLens](https://github.com/srktnc/assemblylens) | Unity assembly graph |
+| buildlens | [BuildLens](https://github.com/srktnc/buildlens) | Build comparisons |
+| unitydoctor | [UnityDoctor](https://github.com/srktnc/unitydoctor) | Unity project checks |
+| aar-doctor | [AAR Doctor](https://github.com/srktnc/aar-doctor) | Duplicate Android classes |
+| apkscope | [APKScope](https://github.com/srktnc/apkscope) | APK size breakdown |
+
+Rust formulae build from source. Header formulae install under the Homebrew include prefix. TexBudget uses `<texbudget/texbudget.hpp>`.
+
+## NuGet · .NET 10 tools
+
+```sh
+feed=https://srktnc.github.io/homebrew-packages/nuget/index.json
+dotnet tool install --global Srktnc.AssemblyLens --version 0.1.0 --add-source "$feed"
+dotnet tool install --global Srktnc.UnityDoctor --version 0.1.0 --add-source "$feed"
+dotnet tool install --global Srktnc.BuildLens --version 0.1.0 --add-source "$feed"
+```
+
+## Java 17 · Gradle Kotlin DSL
+
+```kotlin
+repositories {
+    maven {
+        url = uri("https://srktnc.github.io/homebrew-packages/maven/")
+        content { includeGroup("io.github.srktnc") }
+    }
+}
+dependencies {
+    implementation("io.github.srktnc:aar-doctor:0.1.0")
+    implementation("io.github.srktnc:apkscope:0.1.0")
+}
+```
+
+Maven users can add the same URL to their project repositories and use the same group, artifact IDs and version.
+
+## Cargo · stable Rust
+
+```sh
+index=sparse+https://srktnc.github.io/homebrew-packages/cargo/
+cargo install --index "$index" --locked srktnc-assetguard
+cargo install --index "$index" --locked srktnc-gitpulse
+```
+
+The packages install `assetguard` and `gitpulse`. GitPulse also downloads its Rust dependencies from crates.io.

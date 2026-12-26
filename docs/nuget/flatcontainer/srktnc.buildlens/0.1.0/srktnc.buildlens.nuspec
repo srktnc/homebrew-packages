@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Srktnc.BuildLens</id>
+    <version>0.1.0</version>
+    <authors>Serkan Tunç</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <readme>README.md</readme>
+    <description>Compare Unity builds and explore asset size changes in a standalone HTML treemap.</description>
+    <packageTypes>
+      <packageType name="DotnetTool" />
+    </packageTypes>
+    <repository type="git" url="https://github.com/srktnc/buildlens" commit="2191df00d18897664bc5d811f4b6a4a94c15ba38" />
+  </metadata>
+</package>

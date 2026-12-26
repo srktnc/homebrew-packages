@@ -1,0 +1,31 @@
+name: Test tap
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Formula/**'
+      - '.github/workflows/brew.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-latest
+    timeout-minutes: 18
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify formulae
+        run: |
+          brew tap srktnc/packages "$GITHUB_WORKSPACE"
+          for f in Formula/*.rb; do
+            brew info "srktnc/packages/$(basename "$f" .rb)"
+          done
+      - name: Install and exercise each tool
+        run: |
+          for f in Formula/*.rb; do
+            pkg="srktnc/packages/$(basename "$f" .rb)"
+            brew install --formula "$pkg"
+            brew test "$pkg"
+          done

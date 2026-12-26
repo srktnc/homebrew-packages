@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.github.srktnc</groupId>
+  <artifactId>apkscope</artifactId>
+  <version>0.1.0</version>
+  <name>APKScope</name>
+  <description>Local Android archive inspection for Java 17 or later.</description>
+  <url>https://github.com/srktnc/apkscope</url>
+  <licenses><license><name>MIT</name><url>https://opensource.org/license/mit/</url></license></licenses>
+  <scm><url>https://github.com/srktnc/apkscope</url><tag>v0.1.0</tag></scm>
+  <developers><developer><id>srktnc</id><name>Serkan Tunç</name></developer></developers>
+</project>

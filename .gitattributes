@@ -1,0 +1,6 @@
+*.nupkg binary
+*.jar binary
+*.crate binary
+*.rb text eol=lf
+*.yml text eol=lf
+*.sha256 text eol=lf
