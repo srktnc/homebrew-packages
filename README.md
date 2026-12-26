@@ -2,7 +2,7 @@
 
 Version 0.1.0 · [Package catalog](https://srktnc.github.io/homebrew-packages/) · [NuGet gallery](https://srktnc.github.io/homebrew-packages/nuget/)
 
-Install only the tools you need. These feeds are hosted by the author on GitHub Pages. Each formula points to the original release or a pinned Git revision.
+Install only the tools you need. The .NET and Rust tools are on NuGet.org and crates.io. The additional feeds here are hosted by the author on GitHub Pages. Each formula points to the original release or a pinned Git revision.
 
 ## Homebrew
 
@@ -31,11 +31,14 @@ On Homebrew versions with trust controls, review the formula you plan to install
 ## NuGet · .NET 10 tools
 
 ```sh
-feed=https://srktnc.github.io/homebrew-packages/nuget/index.json
-dotnet tool install --global Srktnc.AssemblyLens --version 0.1.0 --add-source "$feed"
-dotnet tool install --global Srktnc.UnityDoctor --version 0.1.0 --add-source "$feed"
-dotnet tool install --global Srktnc.BuildLens --version 0.1.0 --add-source "$feed"
+dotnet tool install --global Srktnc.AssemblyLens --version 0.1.0
+dotnet tool install --global Srktnc.UnityDoctor --version 0.1.0
+dotnet tool install --global Srktnc.BuildLens --version 0.1.0
 ```
+
+[AssemblyLens](https://www.nuget.org/packages/Srktnc.AssemblyLens) · [UnityDoctor](https://www.nuget.org/packages/Srktnc.UnityDoctor) · [BuildLens](https://www.nuget.org/packages/Srktnc.BuildLens)
+
+The [author-hosted NuGet v3 source](https://srktnc.github.io/homebrew-packages/nuget/index.json) mirrors the original release packages.
 
 ## Java 17 · Gradle Kotlin DSL
 
@@ -57,9 +60,10 @@ Maven users can add the same URL to their project repositories and use the same 
 ## Cargo · stable Rust
 
 ```sh
-index=sparse+https://srktnc.github.io/homebrew-packages/cargo/
-cargo install --index "$index" --locked srktnc-assetguard
-cargo install --index "$index" --locked srktnc-gitpulse
+cargo install --locked srktnc-assetguard --version 0.1.0
+cargo install --locked srktnc-gitpulse --version 0.1.0
 ```
 
-The packages install `assetguard` and `gitpulse`. GitPulse also downloads its Rust dependencies from crates.io.
+[AssetGuard](https://crates.io/crates/srktnc-assetguard) · [GitPulse](https://crates.io/crates/srktnc-gitpulse)
+
+The executables are named `assetguard` and `gitpulse`. For the author-hosted mirror add `--index sparse+https://srktnc.github.io/homebrew-packages/cargo/`.
