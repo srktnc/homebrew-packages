@@ -19,6 +19,7 @@ jobs:
       - name: Verify formulae
         run: |
           brew tap srktnc/packages "$GITHUB_WORKSPACE"
+          brew trust srktnc/packages
           for f in Formula/*.rb; do
             brew info "srktnc/packages/$(basename "$f" .rb)"
           done

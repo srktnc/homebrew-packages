@@ -8,6 +8,7 @@ Install only the tools you need. These feeds are hosted by the author on GitHub 
 
 ```sh
 brew tap srktnc/packages
+brew trust --formula srktnc/packages/navgrid
 brew install srktnc/packages/navgrid
 ```
 
@@ -25,7 +26,7 @@ brew install srktnc/packages/navgrid
 | aar-doctor | [AAR Doctor](https://github.com/srktnc/aar-doctor) | Duplicate Android classes |
 | apkscope | [APKScope](https://github.com/srktnc/apkscope) | APK size breakdown |
 
-Rust formulae build from source. Header formulae install under the Homebrew include prefix. TexBudget uses `<texbudget/texbudget.hpp>`.
+On Homebrew versions with trust controls, review the formula you plan to install and use its name in the trust command above. Rust formulae build from source. Header formulae install under the Homebrew include prefix. TexBudget uses `<texbudget/texbudget.hpp>`.
 
 ## NuGet · .NET 10 tools
 
